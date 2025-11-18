@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Nirmala Residency & Homestay</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="rooms.html">Rooms</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>Contact Us</h1>
+                <p>Get in touch for bookings and inquiries</p>
+            </div>
+        </section>
+
+        <section class="contact">
+            <div class="container">
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h2>Get in Touch</h2>
+                        <div class="info-item">
+                            <h3>Address</h3>
+                            <p>Nirmala Residency & Homestay<br>
+                            Near Badrinath Temple<br>
+                            Badrinath, Uttarakhand 246422</p>
+                        </div>
+                        
+                        <div class="info-item">
+                            <h3>Contact Numbers</h3>
+                            <p><strong>Owner:</strong> +91 XXXXX XXXXX<br>
+                            <strong>Hotel Manager:</strong> +91 XXXXX XXXXX</p>
+                        </div>
+                        
+                        <div class="info-item">
+                            <h3>WhatsApp</h3>
+                            <p><strong>Owner:</strong> <a href="https://wa.me/91XXXXXXXXX">+91 XXXXX XXXXX</a><br>
+                            <strong>Hotel Manager:</strong> <a href="https://wa.me/91XXXXXXXXX">+91 XXXXX XXXXX</a></p>
+                        </div>
+                        
+                        <div class="info-item">
+                            <h3>Email</h3>
+                            <p>info@nirmalaresidency.com</p>
+                        </div>
+                        
+                        <div class="info-item">
+                            <h3>Check-in / Check-out</h3>
+                            <p>Check-in: 12:00 PM<br>
+                            Check-out: 11:00 AM</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-form">
+                        <h2>Complete Your Booking Request</h2>
+                        <form action="mailto:info@nirmalaresidency.com" method="post" enctype="text/plain">
+                            <div class="form-group">
+                                <label for="name">Full Name *</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="checkin">Check-in Date</label>
+                                <input type="date" id="checkin" name="checkin">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="checkout">Check-out Date</label>
+                                <input type="date" id="checkout" name="checkout">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="guests">Number of Guests</label>
+                                <select id="guests" name="guests">
+                                    <option value="1">1 Guest</option>
+                                    <option value="2">2 Guests</option>
+                                    <option value="3">3 Guests</option>
+                                    <option value="4">4 Guests</option>
+                                    <option value="5+">5+ Guests</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="room-type">Room Preference</label>
+                                <select id="room-type" name="room-type">
+                                    <option value="any">Any Available</option>
+                                    <option value="2-bed">2-Bed Room</option>
+                                    <option value="3-bed">3-Bed Room</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="num-rooms">Number of Rooms</label>
+                                <select id="num-rooms" name="num-rooms">
+                                    <option value="1">1 Room</option>
+                                    <option value="2">2 Rooms</option>
+                                    <option value="3">3 Rooms</option>
+                                    <option value="4">4 Rooms</option>
+                                    <option value="5">5 Rooms</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" name="message" rows="5" placeholder="Please let us know any special requirements or questions..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="submit-btn">Send Booking Request</button>
+                        </form>
+                        
+                        <script>
+                        // Auto-fill form from URL parameters
+                        window.addEventListener('DOMContentLoaded', function() {
+                            const urlParams = new URLSearchParams(window.location.search);
+                            
+                            if (urlParams.get('checkin')) {
+                                document.getElementById('checkin').value = urlParams.get('checkin');
+                            }
+                            if (urlParams.get('checkout')) {
+                                document.getElementById('checkout').value = urlParams.get('checkout');
+                            }
+                            if (urlParams.get('guests')) {
+                                document.getElementById('guests').value = urlParams.get('guests');
+                            }
+                            if (urlParams.get('roomtype')) {
+                                document.getElementById('room-type').value = urlParams.get('roomtype');
+                            }
+                            if (urlParams.get('rooms')) {
+                                document.getElementById('num-rooms').value = urlParams.get('rooms');
+                            }
+                            
+                            // Show success message if coming from booking form
+                            if (urlParams.has('checkin')) {
+                                const successMsg = document.createElement('div');
+                                successMsg.style.cssText = 'background: #d4edda; color: #155724; padding: 1rem; border-radius: 8px; margin-bottom: 2rem; border: 1px solid #c3e6cb;';
+                                successMsg.innerHTML = '✅ <strong>Booking Details Received!</strong> Please complete your contact information below and we\'ll confirm availability.';
+                                document.querySelector('.contact-form h2').after(successMsg);
+                            }
+                        });
+                        </script>
+                    </div>
+                </div>
+                
+                <div class="location-info">
+                    <h2>How to Reach Us</h2>
+                    <div class="travel-info">
+                        <div class="travel-option">
+                            <h3>✈️ By Air</h3>
+                            <p>Nearest Airport: Jolly Grant Airport, Dehradun (317 km)<br>Flight time from Delhi: 1.5 hours<br>We can arrange airport pickup (charges apply)</p>
+                        </div>
+                        <div class="travel-option">
+                            <h3>🚂 By Train</h3>
+                            <p>Nearest Railway Station: Rishikesh (294 km)<br>Major trains from Delhi, Mumbai, Kolkata<br>Taxi/bus services available from Rishikesh</p>
+                        </div>
+                        <div class="travel-option">
+                            <h3>🚌 By Road</h3>
+                            <p>Distance from Delhi: 525 km (12-14 hours)<br>Distance from Haridwar: 320 km (10-12 hours)<br>Regular bus services from major cities</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="local-attractions">
+                    <h2>Nearby Sacred Sites</h2>
+                    <div class="attractions-grid">
+                        <div class="attraction">
+                            <h3>Badrinath Temple</h3>
+                            <p>200 meters walk - Main temple dedicated to Lord Vishnu, open 4:30 AM to 9:00 PM during season</p>
+                        </div>
+                        <div class="attraction">
+                            <h3>Tapt Kund</h3>
+                            <p>150 meters walk - Natural hot water spring, pilgrims take holy bath before temple visit</p>
+                        </div>
+                        <div class="attraction">
+                            <h3>Brahma Kapal</h3>
+                            <p>300 meters walk - Sacred ghat on Alaknanda river for ancestral rituals</p>
+                        </div>
+                        <div class="attraction">
+                            <h3>Mana Village</h3>
+                            <p>3 km drive - Last Indian village before Tibet border, Vyas Gufa and Ganesh Gufa</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="direct-contact">
+                    <h2>Direct Booking & Instant Confirmation</h2>
+                    <p>For immediate booking confirmation, special rates, and personalized service, contact us directly. We're available 24/7 during pilgrimage season to assist with your accommodation needs.</p>
+                    <div class="contact-buttons">
+                        <a href="tel:+91XXXXXXXXX" class="contact-btn">Call Owner</a>
+                        <a href="tel:+91XXXXXXXXX" class="contact-btn">Call Manager</a>
+                        <a href="https://wa.me/91XXXXXXXXX" class="contact-btn">WhatsApp Owner</a>
+                        <a href="https://wa.me/91XXXXXXXXX" class="contact-btn">WhatsApp Manager</a>
+                        <a href="mailto:info@nirmalaresidency.com" class="contact-btn">Email Us</a>
+                    </div>
+                    
+                    <div class="booking-benefits">
+                        <h3>Benefits of Direct Booking:</h3>
+                        <ul>
+                            <li>Best rate guarantee - no hidden charges</li>
+                            <li>Free room upgrade (subject to availability)</li>
+                            <li>Flexible cancellation policy</li>
+                            <li>Complimentary temple visit guidance</li>
+                            <li>Local sightseeing recommendations</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Nirmala Residency & Homestay, Badrinath. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
